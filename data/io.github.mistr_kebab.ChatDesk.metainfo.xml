@@ -25,7 +25,6 @@
   <url type="bugtracker">https://github.com/mistr-kebab/ChatDesk/issues</url>
   <screenshots>
     <screenshot type="default">
-      <!-- TODO: real screenshot, English UI, stable public URL -->
       <image>https://raw.githubusercontent.com/mistr-kebab/ChatDesk/main/screenshots/main.png</image>
       <caption>Chat list and open conversation</caption>
     </screenshot>
