@@ -1,5 +1,11 @@
-const { app, BrowserWindow, shell, Menu, Tray, nativeImage, ipcMain } = require('electron');
+const { app, BrowserWindow, shell, Menu, Tray, nativeImage, ipcMain, session } = require('electron');
 const path = require('path');
+
+
+// WhatsApp Web rejects Electron user agents ("works with Chrome 100+").
+// Present as the Chrome version Electron ships with.
+const CHROME_UA = `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${process.versions.chrome} Safari/537.36`;
+app.userAgentFallback = CHROME_UA;
 
 let win;
 let tray;
@@ -74,6 +80,7 @@ function createWindow() {
     },
   });
 
+  win.webContents.on('will-attach-webview', (_e, _prefs, params) => { params.useragent = CHROME_UA; });
   win.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
 
   win.on('close', (e) => {
@@ -106,6 +113,8 @@ ipcMain.on('badge', (_e, count) => {
 });
 
 app.whenReady().then(() => {
+  session.fromPartition('persist:chatdesk').setUserAgent(CHROME_UA);
+  session.defaultSession.setUserAgent(CHROME_UA);
   Menu.setApplicationMenu(null);
   createWindow();
   try { createTray(); } catch { /* tray is optional */ }
