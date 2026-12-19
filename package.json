@@ -30,8 +30,20 @@
       "icon": "build/icons",
       "synopsis": "WhatsApp Web desktop client",
       "target": [
-        "deb",
-        "AppImage"
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
       ],
       "desktop": {
         "entry": {
@@ -59,12 +71,14 @@
     "url": "https://github.com/mistr-kebab/ChatDesk.git"
   },
   "scripts": {
-    "check": "node --check src/main/main.js && node --check src/main/env.js && node --check src/main/accents.js && node --check src/main/icon.js && node --check src/main/injected/divider.js && node --check src/main/injected/settings.js && node --check src/main/injected/titlebar.js && node --check src/main/injected/connect.js && node --check src/main/preload.js && node --check src/renderer/renderer.js",
-    "dist:deb": "electron-builder --linux deb",
-    "dist:linux": "electron-builder --linux deb AppImage",
+    "check": "node scripts/check.js",
+    "dist:deb": "electron-builder --linux deb --x64",
+    "dist:linux": "electron-builder --linux deb AppImage --x64",
+    "dist:arm64": "electron-builder --linux deb AppImage --arm64",
+    "dist:all": "electron-builder --linux deb AppImage --x64 --arm64",
     "start": "electron ."
   },
-  "version": "0.1.10",
+  "version": "0.1.11",
   "homepage": "https://github.com/mistr-kebab/ChatDesk",
   "desktopName": "chatdesk.desktop",
   "overrides": {

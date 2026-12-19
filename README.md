@@ -29,15 +29,19 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 
 ## Features
 
-- **Account switcher** — multiple WhatsApp accounts side by side, each with its own session; switch with the account pill (bottom-left), `Ctrl+1`–`Ctrl+9`, `Ctrl+Tab`, the Accounts menu or the tray. Add with `+` / `Ctrl+Shift+A`, right-click an account to rename or remove it. Unread counts show per account
+- **Account switcher** — multiple WhatsApp accounts side by side, each with its own session, profile picture and number; switch in the settings panel (gear, bottom-left), with `Ctrl+1`–`Ctrl+9`, `Ctrl+Tab`, the Accounts menu or the tray. Add with `+` / `Ctrl+Shift+A`, rename or remove via the `···` menu. Unread counts show per account, and inactive accounts can hibernate to save RAM
 - **Native layout** — chats on the left, conversation on the right, no extra chrome
-- **Cleaner dark theme** — deep charcoal surfaces, purple accent, dark-purple outgoing bubbles
+- **Cleaner theme** — deep charcoal/OLED dark theme (light and system modes too), six accent colours, custom window controls and a themed loading screen
 - **Resizable chat list** — drag the divider to make it smaller or bigger; the width is remembered, double-click resets it
 - **Esc closes the chat** — like the official desktop app (search and panels close first)
 - **Tray + unread badge** — closing the window keeps ChatDesk in the tray, unread count in the title
 - **Persistent session** — scan the QR code once, stay logged in
 - **Typing & image paste that work** — including a workaround for broken ibus input on Linux
-- **Minimal splash screen** — flat, quiet, gone as soon as your chats load
+- **Custom connect screen** — ChatDesk's own QR / phone-number linking screen with an animated accent background; WhatsApp's native login page never flashes
+- **Settings that stick** — start minimized / on login, close-to-tray, notifications, global shortcut (`Ctrl+Alt+C`), download folder, window size/position/zoom per account
+- **Privacy options** — optional blur when the window loses focus, hide Meta AI / Status / Channels
+- **Update notices** — ChatDesk checks GitHub releases and tells you when a new version is out (apt repo for true auto-update is prepared, not deployed yet)
+- **English + German UI** for settings and the connect screen
 
 ## ChatDesk vs. WhatsApp
 
@@ -45,7 +49,7 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 |---|---|---|---|
 | Linux app | ✅ native `.deb` | ❌ browser tab only | ❌ no Linux version |
 | Multiple accounts | ✅ built-in switcher, separate sessions | ⚠️ one per browser profile | ⚠️ one account |
-| Dark theme | ✅ charcoal + purple, calmer than stock | ⚠️ stock dark only | ⚠️ stock dark only |
+| Theme | ✅ charcoal/OLED, light + system, 6 accents | ⚠️ stock dark/light only | ⚠️ stock dark/light only |
 | Resizable chat list | ✅ drag the divider, width remembered | ❌ fixed | ❌ fixed |
 | Esc closes the chat | ✅ | ⚠️ inconsistent | ✅ |
 | Tray + unread badge | ✅ | ❌ | ✅ |
@@ -54,10 +58,13 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 | Voice / video calls | ✅ via WhatsApp Web | ✅ | ✅ |
 | Status, Channels, Communities | ✅ via WhatsApp Web | ✅ | ✅ |
 | Spellcheck | ✅ | ⚠️ browser-dependent | ✅ |
-| Auto-update | 🗓 Planned | ✅ always current | ✅ |
+| Custom connect screen | ✅ own QR/phone linking screen | ❌ stock page | ❌ stock page |
+| Custom window controls | ✅ | ❌ browser chrome | ⚠️ OS default |
+| Privacy blur / hide Meta AI | ✅ optional | ❌ | ❌ |
+| Auto-update | ⚠️ update notice in-app; apt repo prepared, not deployed | ✅ always current | ✅ |
 | Flathub / Flatpak | 🗓 Planned (needs development history first) | — | — |
 | Windows / macOS builds | 🗓 Planned | ✅ any browser | ✅ |
-| AppImage / other distros | 🗓 Planned | — | — |
+| AppImage / other distros | ✅ AppImage + arm64 builds | — | — |
 
 🗓 Planned = not in ChatDesk yet, on the roadmap. Everything marked
 "via WhatsApp Web" is WhatsApp's own feature running inside ChatDesk.
@@ -70,8 +77,13 @@ Download the `.deb` from the [latest release](https://github.com/mistr-kebab/Cha
 sudo apt install ./chatdesk_*_amd64.deb
 ```
 
-Debian / Ubuntu, 64-bit. On GNOME/Zorin, tray icons need the
-AppIndicators extension enabled.
+Debian / Ubuntu (amd64 + arm64). Other distros: use the AppImage
+from the same release (`chmod +x` it and run). On GNOME/Zorin, tray
+icons need the AppIndicators extension enabled.
+
+ChatDesk checks for new releases and shows an update notice in
+settings. An apt repository for real `apt upgrade` auto-updates is
+prepared in `packaging/apt/` but not deployed yet.
 
 ## Build from source
 
@@ -79,6 +91,8 @@ AppIndicators extension enabled.
 npm install
 npm start          # run in dev
 npm run dist:deb   # build a .deb into dist/
+npm run dist:linux # .deb + AppImage (x64); dist:arm64 / dist:all also exist
+npm run check      # syntax-check all JS
 ```
 
 Requires Node.js. Built with Electron.
@@ -93,7 +107,15 @@ docs/          structure notes
 src/main/      Electron main process (accounts, windows, tray)
 src/main/injected/  scripts injected into WhatsApp Web (titlebar, settings, divider, connect)
 src/renderer/  loading screen
+packaging/apt/ apt-repo prep (not deployed)
+scripts/       check script (CI)
 ```
+
+Account names, phone numbers and avatar URLs are stored locally in
+`~/.config/ChatDesk/accounts.json` (mode 0600, atomic writes with a
+backup) so the switcher can show them for inactive accounts. Nothing
+is sent anywhere except WhatsApp Web itself and a GitHub release
+check for update notices (can be turned off in settings).
 
 See [docs/STRUCTURE.md](docs/STRUCTURE.md) for details.
 

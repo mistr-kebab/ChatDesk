@@ -1,0 +1,154 @@
+/* ChatDesk light theme for WhatsApp Web (themeMode=light/system).
+   Native layout untouched (chat list left, conversation right) —
+   only the palette changes: light surfaces, purple accent, lavender outgoing bubbles, white incoming bubbles, thinner dividers and scrollbars. No gradients/glass. */
+
+:root, .dark, body {
+  color-scheme: light !important;
+
+  /* Surfaces */
+  --app-background: #e9edef !important;
+  --app-background-stripe: #e9edef !important;
+  --background-default: #ffffff !important;
+  --background-default-hover: #f0f2f5 !important;
+  --background-default-active: #e7e3fb !important;
+  --background-surface: #ffffff !important;
+  --panel-background: #f7f8fa !important;
+  --panel-background-colored: #ffffff !important;
+  --panel-background-lighter: #f0f2f5 !important;
+  --panel-header-background: #f0f2f5 !important;
+  --panel-header-icon: #54656f !important;
+  --drawer-background: #f7f8fa !important;
+  --drawer-header-background: #f0f2f5 !important;
+  --dropdown-background: #f0f2f5 !important;
+  --dropdown-background-hover: #1f1f28 !important;
+  --modal-background: #ffffff !important;
+  --modal-backdrop: rgba(0,0,0,.45) !important;
+  --rich-text-panel-background: #f0f2f5 !important;
+  --conversation-panel-background: #efeae2 !important;
+  --conversation-panel-border: rgba(0,0,0,.08) !important;
+  --chatlist-background: #f7f8fa !important;
+  --search-container-background: #f7f8fa !important;
+  --search-input-background: #ffffff !important;
+  --compose-input-background: #ffffff !important;
+  --input-background: #ffffff !important;
+  --panel-input-background: #ffffff !important;
+  --hover-background: #f0f2f5 !important;
+  --active-background: #e7e3fb !important;
+  --selected-background: #e7e3fb !important;
+
+  /* Bubbles */
+  --outgoing-background: #d9d2f7 !important;
+  --outgoing-background-deeper: #c9bdf2 !important;
+  --outgoing-background-rgb: 217, 210, 247 !important;
+  --incoming-background: #ffffff !important;
+  --incoming-background-deeper: #f0f2f5 !important;
+  --incoming-background-rgb: 255, 255, 255 !important;
+  --message-primary: #111b21 !important;
+  --bubble-meta: rgba(17,27,33,.55) !important;
+  --quoted-message-background: rgba(0,0,0,.08) !important;
+
+  /* Accent (purple instead of WhatsApp green/teal) */
+  --teal: #8b5cf6 !important;
+  --teal-lighter: #7c3aed !important;
+  --teal-pale: #ede9fe !important;
+  --icon-ack: #7c3aed !important;
+  --unread-marker-background: #8b5cf6 !important;
+  --unread-marker-text: #ffffff !important;
+  --button-primary-background: #7c3aed !important;
+  --button-primary-background-hover: #8b5cf6 !important;
+  --button-secondary: #7c3aed !important;
+  --button-plain-background: #ffffff !important;
+  --button-plain-background-hover: #e9edef !important;
+  --link: #7c3aed !important;
+  --text-link: #7c3aed !important;
+  --switch-button-checked-color: #8b5cf6 !important;
+  --checkbox-background: #8b5cf6 !important;
+  --progress-primary: #8b5cf6 !important;
+  --highlight: #7c3aed !important;
+  --active-tab-marker: #8b5cf6 !important;
+  --tab-underline: #8b5cf6 !important;
+
+  /* Text + icons */
+  --primary: #111b21 !important;
+  --primary-strong: #111b21 !important;
+  --secondary: #54656f !important;
+  --secondary-lighter: #8696a0 !important;
+  --text-primary: #111b21 !important;
+  --text-secondary: #54656f !important;
+  --icon: #54656f !important;
+  --icon-lighter: #8696a0 !important;
+  --icon-strong: #111b21 !important;
+  --chat-meta: #8696a0 !important;
+  --chatlist-icon: #54656f !important;
+
+  /* Dividers */
+  --border-default: rgba(0,0,0,.08) !important;
+  --border-list: rgba(0,0,0,.06) !important;
+  --border-stronger: rgba(0,0,0,.14) !important;
+  --panel-border: rgba(0,0,0,.08) !important;
+  --conversation-header-border: rgba(0,0,0,.08) !important;
+}
+
+/* Kill the doodle wallpaper behind the conversation. */
+[data-testid="conversation-panel-messages"],
+#main, #side, #app, body {
+  background-color: #efeae2 !important;
+}
+#side { background-color: #f7f8fa !important; }
+[data-asset-chat-background-dark],
+[data-asset-chat-background-light] {
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* Thin, quiet scrollbars. */
+*::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+*::-webkit-scrollbar-track { background: transparent !important; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.18) !important;
+  border-radius: 3px !important;
+}
+*::-webkit-scrollbar-thumb:hover { background: rgba(124,58,237,.45) !important; }
+
+/* WhatsApp's current WDS design-system variables (these are what
+   actually paint bubbles/accent in the new UI). */
+:root, .dark, body {
+  --WDS-systems-bubble-surface-outgoing: #d9d2f7 !important;
+  --WDS-systems-bubble-surface-outgoing-RGB: 217, 210, 247 !important;
+  --WDS-systems-bubble-surface-incoming: #ffffff !important;
+  --WDS-systems-bubble-surface-incoming-RGB: 255, 255, 255 !important;
+  --WDS-systems-bubble-surface-system: #f0f2f5 !important;
+  --WDS-systems-bubble-surface-business: #f0f2f5 !important;
+  --WDS-accent: #8b5cf6 !important;
+  --WDS-accent-RGB: 139, 92, 246 !important;
+  --WDS-accent-emphasized: #5b21b6 !important;
+  --WDS-accent-emphasized-RGB: 91, 33, 182 !important;
+  --WDS-accent-deemphasized: #ede9fe !important;
+  --WDS-accent-deemphasized-RGB: 237, 233, 254 !important;
+  --WDS-content-on-accent: #ffffff !important;
+  --WDS-content-external-link: #7c3aed !important;
+  --WDS-content-external-link-RGB: 167, 139, 250 !important;
+  --WDS-secondary-positive: #7c3aed !important;
+  --WDS-secondary-positive-RGB: 167, 139, 250 !important;
+  --WDS-secondary-positive-deemphasized: #ede9fe !important;
+  --WDS-persistent-always-branded: #8b5cf6 !important;
+  --WDS-persistent-always-branded-RGB: 139, 92, 246 !important;
+  --WDS-surface-default: #f7f8fa !important;
+  --WDS-surface-default-RGB: 247, 248, 250 !important;
+  --WDS-background-wash-plain: #efeae2 !important;
+  --WDS-background-wash-plain-RGB: 239, 234, 226 !important;
+  --WDS-background-wash-inset: #f7f8fa !important;
+  --WDS-systems-chat-background-wallpaper: #efeae2 !important;
+  --WDS-systems-chat-background-wallpaper-RGB: 239, 234, 226 !important;
+  --WDS-systems-chat-surface-tray: #f7f8fa !important;
+  --WDS-systems-chat-surface-composer: #f0f2f5 !important;
+  --WDS-systems-chat-surface-composer-RGB: 240, 242, 245 !important;
+  --WDS-surface-elevated-emphasized: #ffffff !important;
+  --WDS-neutral-gray-900: #f7f8fa !important;
+  --WDS-neutral-gray-850: #ffffff !important;
+  --WDS-neutral-gray-800: #ffffff !important;
+  --WDS-components-surface-nav-bar: #f7f8fa !important;
+  --status-ring-unread: #8b5cf6 !important;
+  --badge-pending: #8b5cf6 !important;
+  --green-rgb: 139, 92, 246 !important;
+}

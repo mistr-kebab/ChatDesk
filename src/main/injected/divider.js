@@ -73,6 +73,10 @@ const DIVIDER_SCRIPT = `
   const handle = document.createElement('div');
   handle.id = 'chatdesk-divider';
   handle.title = 'Drag to resize chat list (double-click to reset)';
+  handle.setAttribute('role', 'separator');
+  handle.setAttribute('aria-orientation', 'vertical');
+  handle.setAttribute('aria-label', 'Resize chat list');
+  handle.tabIndex = 0;
   Object.assign(handle.style, {
     position: 'fixed', top: '38px', bottom: '0', width: '7px',
     marginLeft: '-3px', cursor: 'ew-resize', zIndex: '9999',
@@ -154,8 +158,18 @@ const DIVIDER_SCRIPT = `
     window.dispatchEvent(new Event('resize'));
   });
 
+  handle.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const current = width || (cols ? Math.round(cols.pane.getBoundingClientRect().width) : 380);
+    width = Math.max(MIN, Math.min(MAX, current + (e.key === 'ArrowRight' ? 16 : -16)));
+    localStorage.setItem(KEY, String(width));
+    apply();
+    window.dispatchEvent(new Event('resize'));
+  });
   apply();
-  setInterval(apply, 700);
+  // Slower poll + hidden pause; resize events cover most relayouts.
+  setInterval(() => { if (!document.hidden) apply(); }, 2000);
   window.addEventListener('resize', apply);
   // One relayout nudge after cleanup so clipped rows/badge/footer
   // re-render at the real pane width.

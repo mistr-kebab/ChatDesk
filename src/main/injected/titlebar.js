@@ -6,7 +6,11 @@ const { getTitlebarIconUri } = require('../icon');
 // console.log bridge as the account pill (no preload on purpose).
 // WhatsApp content shifts down: #app gets margin-top + reduced
 // height. Close still hides to tray (existing close handler).
-function titlebarScript(account) {
+function titlebarScript(account, locale = 'en') {
+  const labels = locale === 'de'
+    ? { minimize: 'Minimieren', maximize: 'Maximieren', restore: 'Wiederherstellen', close: 'Schließen' }
+    : { minimize: 'Minimize', maximize: 'Maximize', restore: 'Restore', close: 'Close' };
+  const labelsJson = JSON.stringify(labels);
   const nameJson = JSON.stringify(account.name)
     .replace(/`/g, '\\u0060').replace(/\$/g, '\\u0024');
   const iconJson = JSON.stringify(getTitlebarIconUri());
@@ -19,6 +23,7 @@ function titlebarScript(account) {
     return;
   }
   window.__chatdeskTitlebarV2 = true;
+  const LABELS = ${labelsJson};
   const oldBar = document.getElementById('chatdesk-titlebar');
   if (oldBar) oldBar.remove();
   const style = document.createElement('style');
@@ -88,11 +93,13 @@ function titlebarScript(account) {
     close: svg('<path d="M6 6l12 12M18 6L6 18"/>'),
   };
   const buttons = {};
-  for (const [action, title] of [['minimize', 'Minimize'],
-      ['maximize', 'Maximize'], ['close', 'Close']]) {
+  for (const action of ['minimize', 'maximize', 'close']) {
+    const title = LABELS[action];
     const b = document.createElement('button');
     b.innerHTML = ICONS[action];
     b.title = title;
+    b.type = 'button';
+    b.setAttribute('aria-label', title);
     if (action === 'close') b.className = 'cd-close';
     Object.assign(b.style, {
       width: '38px', height: '30px', border: '0', padding: '0',
@@ -108,7 +115,8 @@ function titlebarScript(account) {
   }
   window.__chatdeskSetMaximized = (max) => {
     buttons.maximize.innerHTML = max ? ICONS.restore : ICONS.maximize;
-    buttons.maximize.title = max ? 'Restore' : 'Maximize';
+    buttons.maximize.title = max ? LABELS.restore : LABELS.maximize;
+    buttons.maximize.setAttribute('aria-label', buttons.maximize.title);
   };
   bar.addEventListener('dblclick', (e) => {
     if (e.target === bar || e.target === spacer || label.contains(e.target)) {

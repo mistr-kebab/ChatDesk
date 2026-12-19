@@ -8,12 +8,50 @@ const { getTitlebarIconUri } = require('../icon');
 // native flow underneath and scrapes the 8-character code back
 // into the overlay, revealing the native form if that fails.
 // Overlay only shows while logged out; chat list = hide.
-function connectScript() {
+function connectScript(locale = 'en') {
   const iconJson = JSON.stringify(getTitlebarIconUri());
+  const de = locale === 'de';
+  const T = de ? {
+    title: 'WhatsApp verbinden',
+    sub: 'Scanne den Code mit deinem Handy, um dieses Konto zu verknüpfen. Deine Chats bleiben Ende-zu-Ende-verschlüsselt.',
+    step1: 'Öffne <b>WhatsApp</b> auf deinem Handy',
+    step2: 'Gehe zu <b>Einstellungen &gt; Verknüpfte Geräte</b>',
+    step3: 'Tippe auf <b>Gerät verknüpfen</b> und richte die Kamera auf den Code',
+    phoneBtn: 'Stattdessen mit Telefonnummer verknüpfen',
+    phoneTitle: 'Mit Telefonnummer verknüpfen',
+    phoneSub: 'Gib deine Nummer mit Ländervorwahl ein und tippe dann den Code, den wir dir zeigen, in WhatsApp auf deinem Handy unter <b>Verknüpfte Geräte</b> ein.',
+    getCode: 'Code erhalten', qrBack: 'Stattdessen QR-Code nutzen',
+    preparing: 'Code wird vorbereitet\u2026', waiting: 'Warten auf Scan\u2026',
+    expired: 'Code abgelaufen \u2014 wird aktualisiert\u2026',
+    back: 'Zurück zu ChatDesk verbinden',
+    phoneError: 'Gib deine vollständige Nummer mit Ländervorwahl ein, z. B. +49 170 1234567.',
+    phoneFail: 'Code konnte hier nicht erstellt werden \u2014 schließe es im WhatsApp-Formular ab.',
+    getting: 'Code wird erstellt\u2026', newCode: 'Neuen Code erhalten',
+    qrAlt: 'QR-Code zum Verknüpfen von WhatsApp',
+  } : {
+    title: 'Connect WhatsApp',
+    sub: 'Scan the code with your phone to link this account. Your chats stay end-to-end encrypted.',
+    step1: 'Open <b>WhatsApp</b> on your phone',
+    step2: 'Go to <b>Settings &gt; Linked devices</b>',
+    step3: 'Tap <b>Link a device</b> and point your camera at the code',
+    phoneBtn: 'Link with phone number instead',
+    phoneTitle: 'Link with phone number',
+    phoneSub: 'Enter your number with country code, then type the code we show you into WhatsApp on your phone under <b>Linked devices</b>.',
+    getCode: 'Get code', qrBack: 'Use QR code instead',
+    preparing: 'Preparing your code\u2026', waiting: 'Waiting for scan\u2026',
+    expired: 'Code expired \u2014 refreshing\u2026',
+    back: 'Back to ChatDesk connect',
+    phoneError: 'Enter your full number with country code, like +49 170 1234567.',
+    phoneFail: 'Could not get a code here \u2014 finish in the WhatsApp form instead.',
+    getting: 'Getting code\u2026', newCode: 'Get a new code',
+    qrAlt: 'WhatsApp linking QR code',
+  };
+  const tJson = JSON.stringify(T);
   return `
 (() => {
   if (window.__chatdeskConnectV1) return;
   window.__chatdeskConnectV1 = true;
+  const T = ${tJson};
 
   const style = document.createElement('style');
   style.textContent = [
@@ -131,43 +169,39 @@ function connectScript() {
     + (iconUri ? '<img alt="" src="' + iconUri + '">' : '')
     + '<span>ChatDesk</span></div>'
     + '<div class="cd-qr-mode" id="cd-qr-mode">'
-    + '<h1 class="cd-title">Connect WhatsApp</h1>'
-    + '<p class="cd-sub">Scan the code with your phone to link '
-    + 'this account. Your chats stay end-to-end encrypted.</p>'
+    + '<h1 class="cd-title">' + T.title + '</h1>'
+    + '<p class="cd-sub">' + T.sub + '</p>'
     + '<ol class="cd-steps">'
-    + '<li><span>Open <b>WhatsApp</b> on your phone</span></li>'
-    + '<li><span>Go to <b>Settings &gt; Linked devices</b></span></li>'
-    + '<li><span>Tap <b>Link a device</b> and point your camera '
-    + 'at the code</span></li></ol>'
+    + '<li><span>' + T.step1 + '</span></li>'
+    + '<li><span>' + T.step2 + '</span></li>'
+    + '<li><span>' + T.step3 + '</span></li></ol>'
     + '<div class="cd-actions">'
     + '<button class="cd-btn" id="cd-phone-btn">'
-    + 'Link with phone number instead</button>'
+    + T.phoneBtn + '</button>'
     + '</div></div>'
     + '<div class="cd-phone" id="cd-phone-mode">'
-    + '<h1 class="cd-title">Link with phone number</h1>'
-    + '<p class="cd-sub">Enter your number with country code, '
-    + 'then type the code we show you into WhatsApp on your '
-    + 'phone under <b>Linked devices</b>.</p>'
+    + '<h1 class="cd-title">' + T.phoneTitle + '</h1>'
+    + '<p class="cd-sub">' + T.phoneSub + '</p>'
     + '<input class="cd-input" id="cd-phone-input" type="tel" '
-    + 'autocomplete="tel" placeholder="+49 170 1234567">'
+    + 'autocomplete="tel" aria-label="Phone number" placeholder="+49 170 1234567">'
     + '<div class="cd-error" id="cd-phone-error"></div>'
     + '<div class="cd-code" id="cd-phone-code" style="display:none"></div>'
     + '<div class="cd-actions" style="margin-top:4px">'
-    + '<button class="cd-btn cd-btn-primary" id="cd-phone-go">Get code</button>'
-    + '<button class="cd-btn" id="cd-qr-back">Use QR code instead</button>'
+    + '<button class="cd-btn cd-btn-primary" id="cd-phone-go">' + T.getCode + '</button>'
+    + '<button class="cd-btn" id="cd-qr-back">' + T.qrBack + '</button>'
     + '</div></div>'
     + '</div>'
     + '<div class="cd-qr-wrap" id="cd-qr-wrap">'
     + '<div class="cd-qr"><div class="cd-wait" id="cd-qr-wait"></div>'
-    + '<img id="cd-qr-img" alt="WhatsApp linking QR code" '
+    + '<img id="cd-qr-img" alt="' + T.qrAlt + '" '
     + 'style="display:none"></div>'
-    + '<div class="cd-status" id="cd-status">Preparing your code\\u2026</div>'
+    + '<div class="cd-status" id="cd-status">' + T.preparing + '</div>'
     + '</div></div>';
   document.body.appendChild(root);
 
   const chip = document.createElement('button');
   chip.id = 'chatdesk-connect-chip';
-  chip.textContent = 'Back to ChatDesk connect';
+  chip.textContent = T.back;
   document.body.appendChild(chip);
 
   const $ = (id) => document.getElementById(id);
@@ -254,15 +288,15 @@ function connectScript() {
     if (mode !== 'qr') return;
     const reload = reloadButton();
     if (reload) {
-      setStatus('Code expired \\u2014 refreshing\\u2026');
+      setStatus(T.expired);
       if (!reload.dataset.cdClicked) {
         reload.dataset.cdClicked = '1';
         setTimeout(() => { try { reload.click(); } catch {} }, 500);
       }
       return;
     }
-    if (copyQr()) setStatus('Waiting for scan\\u2026');
-    else setStatus('Preparing your code\\u2026');
+    if (copyQr()) setStatus(T.waiting);
+    else setStatus(T.preparing);
   }
 
   function showPhone() {
@@ -308,7 +342,7 @@ function connectScript() {
         box.textContent = code[1] + '-' + code[2];
         box.style.display = 'block';
         phoneError('');
-        $('cd-phone-go').textContent = 'Get a new code';
+        $('cd-phone-go').textContent = T.newCode;
         return;
       }
       if (stage === 'input') {
@@ -332,8 +366,7 @@ function connectScript() {
       }
       if (Date.now() - started > 12000) {
         clearInterval(phoneTimer);
-        phoneError('Could not get a code here \\u2014 finish in '
-          + 'the WhatsApp form instead.');
+        phoneError(T.phoneFail);
         revealNative();
       }
     }, 600);
@@ -351,13 +384,12 @@ function connectScript() {
     const raw = $('cd-phone-input').value.replace(/[^\\d+]/g, '');
     const digits = raw.replace(/\\D/g, '');
     if (digits.length < 7 || digits.length > 15) {
-      phoneError('Enter your full number with country code, '
-        + 'like +49 170 1234567.');
+      phoneError(T.phoneError);
       return;
     }
     phoneError('');
     $('cd-phone-code').style.display = 'none';
-    $('cd-phone-go').textContent = 'Getting code\\u2026';
+    $('cd-phone-go').textContent = T.getting;
     drivePhoneFlow(raw.startsWith('+') ? raw : '+' + digits);
   };
   $('cd-phone-go').addEventListener('click', submitPhone);
@@ -367,8 +399,15 @@ function connectScript() {
   });
   chip.addEventListener('click', () => { showQr(); });
 
-  tick();
-  setInterval(tick, 250);
+  // Adaptive polling: fast only while the QR is on screen,
+  // slow once logged in, paused-ish while hidden.
+  (function loop() {
+    tick();
+    const delay = document.hidden ? 5000
+      : loggedIn() ? 4000
+      : root.classList.contains('cd-open') ? 900 : 1500;
+    setTimeout(loop, delay);
+  })();
 })();
 `;
 }
