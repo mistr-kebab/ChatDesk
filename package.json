@@ -59,12 +59,12 @@
     "url": "https://github.com/mistr-kebab/ChatDesk.git"
   },
   "scripts": {
-    "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/renderer/renderer.js",
+    "check": "node --check src/main/main.js && node --check src/main/env.js && node --check src/main/accents.js && node --check src/main/icon.js && node --check src/main/injected/divider.js && node --check src/main/injected/settings.js && node --check src/main/injected/titlebar.js && node --check src/main/injected/connect.js && node --check src/main/preload.js && node --check src/renderer/renderer.js",
     "dist:deb": "electron-builder --linux deb",
     "dist:linux": "electron-builder --linux deb AppImage",
     "start": "electron ."
   },
-  "version": "0.1.9",
+  "version": "0.1.10",
   "homepage": "https://github.com/mistr-kebab/ChatDesk",
   "desktopName": "chatdesk.desktop",
   "overrides": {

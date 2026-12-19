@@ -5,8 +5,16 @@ chatdesk/
 ├── assets/            # App icon and static assets
 ├── docs/              # Documentation
 ├── src/
-│   ├── main/          # Electron main process (window, tray, IPC)
-│   │   ├── main.js
+│   ├── main/          # Electron main process
+│   │   ├── main.js    # accounts, windows, splash, menus, tray
+│   │   ├── env.js     # desktop-session env / ibus self-heal
+│   │   ├── icon.js    # app icon loading (tray, titlebar)
+│   │   ├── accents.js # theme accent presets
+│   │   ├── injected/  # scripts injected into WhatsApp Web
+│   │   │   ├── titlebar.js
+│   │   │   ├── settings.js
+│   │   │   ├── divider.js
+│   │   │   └── connect.js  # custom connect / QR login screen
 │   │   └── preload.js
 │   └── renderer/      # UI: WhatsApp webview only
 │       ├── index.html

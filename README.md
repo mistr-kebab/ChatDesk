@@ -88,7 +88,8 @@ assets/        icon and app assets
 build/icons/   generated icon set (16–512px)
 data/          desktop entry + AppStream metainfo (Flathub prep)
 docs/          structure notes
-src/main/      Electron main process, theme, divider, tray
+src/main/      Electron main process (accounts, windows, tray)
+src/main/injected/  scripts injected into WhatsApp Web (titlebar, settings, divider, connect)
 src/renderer/  loading screen
 ```
 
