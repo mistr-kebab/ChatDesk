@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
 <title>ChatDesk</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +11,14 @@
        right, exactly like WhatsApp itself. No app chrome. -->
   <div id="wa-wrap">
     <webview id="wa" src="https://web.whatsapp.com/" partition="persist:chatdesk" allowpopups></webview>
-    <div id="wa-loading">Loading WhatsApp…</div>
+    <div id="wa-loading" role="status" aria-label="Loading ChatDesk">
+      <div class="loader-card">
+        <img class="loader-logo" src="../../assets/icon.png" alt="">
+        <div class="loader-name">ChatDesk</div>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
+        <div id="loader-status">Connecting…</div>
+      </div>
+    </div>
   </div>
   <script src="renderer.js"></script>
 </body>
