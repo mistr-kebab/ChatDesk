@@ -64,7 +64,7 @@
     "dist:linux": "electron-builder --linux deb AppImage",
     "start": "electron ."
   },
-  "version": "0.1.8",
+  "version": "0.1.9",
   "homepage": "https://github.com/mistr-kebab/ChatDesk",
   "desktopName": "chatdesk.desktop",
   "overrides": {

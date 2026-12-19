@@ -21,6 +21,7 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 
 ## Features
 
+- **Account switcher** — multiple WhatsApp accounts side by side, each with its own session; switch with the account pill (bottom-left), `Ctrl+1`–`Ctrl+9`, `Ctrl+Tab`, the Accounts menu or the tray. Add with `+` / `Ctrl+Shift+A`, right-click an account to rename or remove it. Unread counts show per account
 - **Native layout** — chats on the left, conversation on the right, no extra chrome
 - **Cleaner dark theme** — deep charcoal surfaces, purple accent, dark-purple outgoing bubbles
 - **Resizable chat list** — drag the divider to make it smaller or bigger; the width is remembered, double-click resets it
@@ -29,6 +30,29 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 - **Persistent session** — scan the QR code once, stay logged in
 - **Typing & image paste that work** — including a workaround for broken ibus input on Linux
 - **Minimal splash screen** — flat, quiet, gone as soon as your chats load
+
+## ChatDesk vs. WhatsApp
+
+| | ChatDesk | WhatsApp Web (browser) | Official WhatsApp desktop |
+|---|---|---|---|
+| Linux app | ✅ native `.deb` | ❌ browser tab only | ❌ no Linux version |
+| Multiple accounts | ✅ built-in switcher, separate sessions | ⚠️ one per browser profile | ⚠️ one account |
+| Dark theme | ✅ charcoal + purple, calmer than stock | ⚠️ stock dark only | ⚠️ stock dark only |
+| Resizable chat list | ✅ drag the divider, width remembered | ❌ fixed | ❌ fixed |
+| Esc closes the chat | ✅ | ⚠️ inconsistent | ✅ |
+| Tray + unread badge | ✅ | ❌ | ✅ |
+| Persistent login | ✅ QR once per account | ✅ per browser profile | ✅ |
+| Notifications | ✅ desktop notifications | ⚠️ browser-dependent | ✅ |
+| Voice / video calls | ✅ via WhatsApp Web | ✅ | ✅ |
+| Status, Channels, Communities | ✅ via WhatsApp Web | ✅ | ✅ |
+| Spellcheck | ✅ | ⚠️ browser-dependent | ✅ |
+| Auto-update | 🗓 Planned | ✅ always current | ✅ |
+| Flathub / Flatpak | 🗓 Planned (needs development history first) | — | — |
+| Windows / macOS builds | 🗓 Planned | ✅ any browser | ✅ |
+| AppImage / other distros | 🗓 Planned | — | — |
+
+🗓 Planned = not in ChatDesk yet, on the roadmap. Everything marked
+"via WhatsApp Web" is WhatsApp's own feature running inside ChatDesk.
 
 ## Install
 
