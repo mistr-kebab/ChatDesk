@@ -16,7 +16,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - name: Build deb + AppImage (x64 + arm64)
-        run: npx electron-builder --linux deb AppImage --x64 --arm64
+        run: npx electron-builder --linux deb AppImage --x64 --arm64 --publish never
       - name: Attach to GitHub release
         uses: softprops/action-gh-release@v2
         with:
