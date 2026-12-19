@@ -2,50 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https: http:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
 <title>ChatDesk</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <!-- WhatsApp Web fills the window: chat list left, open chat
-         right, exactly like WhatsApp itself. No app chrome. -->
-    <div id="wa-wrap">
-      <webview id="wa" src="https://web.whatsapp.com/" partition="persist:chatdesk" allowpopups></webview>
-      <div id="wa-loading">Loading WhatsApp…</div>
-    </div>
-    <!-- Milo panel: hidden by default, Ctrl+M toggles it. -->
-    <aside id="panel" class="hidden">
-      <header>
-        <div class="brand">Milo</div>
-        <div class="head-btns">
-          <button id="btn-settings" title="Settings">Settings</button>
-          <button id="btn-hide" title="Hide panel (Ctrl+M)">Hide</button>
-        </div>
-      </header>
-      <section id="settings" hidden>
-        <label>Endpoint URL
-          <input id="cfg-endpoint" type="url" placeholder="https://your-server.example/v1/chat/completions" spellcheck="false">
-        </label>
-        <label>Model (optional)
-          <input id="cfg-model" type="text" placeholder="model name" spellcheck="false">
-        </label>
-        <label>API key (optional, stored locally)
-          <input id="cfg-key" type="password" placeholder="leave empty if none" spellcheck="false">
-        </label>
-        <p class="hint">OpenAI-compatible chat endpoint. ChatDesk sends
-          <code>{model, messages}</code> and reads
-          <code>choices[0].message.content</code> (or <code>reply</code>/<code>text</code>).
-          Nothing is sent anywhere until you set an endpoint and send a message.</p>
-        <button id="btn-save" class="primary">Save</button>
-        <span id="save-note"></span>
-      </section>
-      <div id="chat"></div>
-      <footer>
-        <textarea id="input" rows="1" placeholder="Ask Milo…"></textarea>
-        <button id="btn-send" class="primary" title="Send">Send</button>
-      </footer>
-    </aside>
+  <!-- WhatsApp Web fills the window: chat list left, open chat
+       right, exactly like WhatsApp itself. No app chrome. -->
+  <div id="wa-wrap">
+    <webview id="wa" src="https://web.whatsapp.com/" partition="persist:chatdesk" allowpopups></webview>
+    <div id="wa-loading">Loading WhatsApp…</div>
   </div>
   <script src="renderer.js"></script>
 </body>

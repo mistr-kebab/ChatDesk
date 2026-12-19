@@ -36,13 +36,6 @@ function handleShortcuts(contents) {
   contents.on('before-input-event', (event, input) => {
     if (input.type !== 'keyDown') return;
     const key = (input.key || '').toLowerCase();
-    // Ctrl+M toggles the (hidden by default) Milo panel, also while
-    // focus is inside WhatsApp.
-    if ((input.control || input.meta) && !input.alt && key === 'm') {
-      event.preventDefault();
-      if (win && !win.isDestroyed()) win.webContents.send('toggle-panel');
-      return;
-    }
     if (key === 'escape' && !resendingEscape && contents !== (win && win.webContents)) {
       event.preventDefault();
       closeChatWithEscape(contents);

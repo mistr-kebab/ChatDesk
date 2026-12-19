@@ -8,7 +8,7 @@ chatdesk/
 │   ├── main/          # Electron main process (window, tray, IPC)
 │   │   ├── main.js
 │   │   └── preload.js
-│   └── renderer/      # UI: WhatsApp webview + Milo side panel
+│   └── renderer/      # UI: WhatsApp webview only
 │       ├── index.html
 │       ├── style.css
 │       └── renderer.js
