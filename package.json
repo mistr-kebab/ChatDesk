@@ -1,0 +1,60 @@
+{
+  "author": {
+    "name": "Kebab",
+    "email": "173012404+mistr-kebab@users.noreply.github.com"
+  },
+  "build": {
+    "appId": "com.chatdesk.app",
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "packageName": "chatdesk"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Network",
+      "description": "ChatDesk wraps WhatsApp Web in a clean desktop app with a configurable AI assistant side panel.",
+      "icon": "assets/icon.png",
+      "synopsis": "WhatsApp Web with an AI side panel",
+      "target": [
+        "deb",
+        "AppImage"
+      ]
+    },
+    "productName": "ChatDesk"
+  },
+  "description": "WhatsApp Web desktop client with an AI side panel",
+  "devDependencies": {
+    "electron": "^45.8.0",
+    "electron-builder": "^26.0.0"
+  },
+  "license": "MIT",
+  "main": "src/main/main.js",
+  "name": "chatdesk",
+  "productName": "ChatDesk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mistr-kebab/whatsapp-client.git"
+  },
+  "scripts": {
+    "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/renderer/renderer.js",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:linux": "electron-builder --linux deb AppImage",
+    "start": "electron ."
+  },
+  "version": "0.1.0",
+  "homepage": "https://github.com/mistr-kebab/whatsapp-client"
+}
