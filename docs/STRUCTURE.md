@@ -21,7 +21,6 @@ chatdesk/
 │       ├── index.html
 │       ├── style.css
 │       └── renderer.js
-├── packaging/apt/     # apt repo prep (not deployed)
 ├── scripts/check.js   # syntax check (CI)
 ├── .github/workflows/ # CI + release builds (deb/AppImage, x64/arm64)
 ├── package.json       # Scripts + electron-builder config

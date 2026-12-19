@@ -40,7 +40,7 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 - **Custom connect screen** — ChatDesk's own QR / phone-number linking screen with an animated accent background; WhatsApp's native login page never flashes
 - **Settings that stick** — start minimized / on login, close-to-tray, notifications, global shortcut (`Ctrl+Alt+C`), download folder, window size/position/zoom per account
 - **Privacy options** — optional blur when the window loses focus, hide Meta AI / Status / Channels
-- **Update notices** — ChatDesk checks GitHub releases and tells you when a new version is out (apt repo for true auto-update is prepared, not deployed yet)
+- **Update notices** — ChatDesk checks GitHub releases and tells you when a new version is out; updating is manual (download the new `.deb`/AppImage from the release and install it over the old one)
 - **English + German UI** for settings and the connect screen
 
 ## ChatDesk vs. WhatsApp
@@ -61,7 +61,7 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 | Custom connect screen | ✅ own QR/phone linking screen | ❌ stock page | ❌ stock page |
 | Custom window controls | ✅ | ❌ browser chrome | ⚠️ OS default |
 | Privacy blur / hide Meta AI | ✅ optional | ❌ | ❌ |
-| Auto-update | ⚠️ update notice in-app; apt repo prepared, not deployed | ✅ always current | ✅ |
+| Auto-update | ⚠️ update notice in-app; update manually from GitHub releases | ✅ always current | ✅ |
 | Flathub / Flatpak | 🗓 Planned (needs development history first) | — | — |
 | Windows / macOS builds | 🗓 Planned | ✅ any browser | ✅ |
 | AppImage / other distros | ✅ AppImage + arm64 builds | — | — |
@@ -82,8 +82,11 @@ from the same release (`chmod +x` it and run). On GNOME/Zorin, tray
 icons need the AppIndicators extension enabled.
 
 ChatDesk checks for new releases and shows an update notice in
-settings. An apt repository for real `apt upgrade` auto-updates is
-prepared in `packaging/apt/` but not deployed yet.
+settings. Updates are manual: download the new `.deb` from the
+[latest release](https://github.com/mistr-kebab/ChatDesk/releases/latest)
+and install it over the old one (`sudo apt install ./chatdesk_*_amd64.deb`),
+or replace the AppImage with the new one. There is no apt repository,
+so `apt upgrade` will not update ChatDesk.
 
 ## Build from source
 
@@ -107,7 +110,6 @@ docs/          structure notes
 src/main/      Electron main process (accounts, windows, tray)
 src/main/injected/  scripts injected into WhatsApp Web (titlebar, settings, divider, connect)
 src/renderer/  loading screen
-packaging/apt/ apt-repo prep (not deployed)
 scripts/       check script (CI)
 ```
 

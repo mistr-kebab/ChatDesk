@@ -444,7 +444,7 @@ function accountContextMenu(id) {
   ]).popup({ window: activeWindow() || undefined });
 }
 
-// ---------- Update check (GitHub releases; apt repo is prep only) ----------
+// ---------- Update check (GitHub releases; updates are manual) ----------
 function semverNewer(a, b) {
   const pa = String(a).split('.').map((n) => parseInt(n, 10) || 0);
   const pb = String(b).split('.').map((n) => parseInt(n, 10) || 0);
