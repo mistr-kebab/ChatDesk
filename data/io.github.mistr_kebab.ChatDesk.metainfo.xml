@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.mistr_kebab.ChatDesk</id>
+  <name>ChatDesk</name>
+  <summary>Chat on your desktop with a cleaner look</summary>
+  <developer id="io.github.mistr_kebab">
+    <name>Kebab</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>
+      ChatDesk is a desktop chat client with a dark, cleaner interface:
+      a draggable chat-list divider, Esc to close the open chat, a tray
+      icon with unread badge, and a persistent session so you only scan
+      the QR code once.
+    </p>
+    <p>
+      ChatDesk is an unofficial client and is not affiliated with or
+      endorsed by WhatsApp or Meta.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.mistr_kebab.ChatDesk.desktop</launchable>
+  <url type="homepage">https://github.com/mistr-kebab/ChatDesk</url>
+  <url type="bugtracker">https://github.com/mistr-kebab/ChatDesk/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <!-- TODO: real screenshot, English UI, stable public URL -->
+      <image>https://raw.githubusercontent.com/mistr-kebab/ChatDesk/main/screenshots/main.png</image>
+      <caption>Chat list and open conversation</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Network</category>
+    <category>InstantMessaging</category>
+  </categories>
+  <keywords>
+    <keyword>chat</keyword>
+    <keyword>messaging</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.7" date="2026-12-19"/>
+  </releases>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+</component>

@@ -1,35 +1,83 @@
+<div align="center">
+
+<img src="assets/icon.png" width="112" alt="ChatDesk icon">
+
 # ChatDesk
 
-WhatsApp Web as a desktop app that looks and behaves like WhatsApp:
-chat list on the left, open chat on the right, no extra chrome.
-Linux first (.deb / AppImage).
+**WhatsApp Web as a clean desktop app for Linux.**
 
-## Run / build
+Chat list on the left, open chat on the right — with a calmer dark theme,
+a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
+
+[![Release](https://img.shields.io/github/v/release/mistr-kebab/ChatDesk?color=8b5cf6)](https://github.com/mistr-kebab/ChatDesk/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8b5cf6.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Linux-8b5cf6.svg)](#install)
+
+</div>
+
+---
+
+## Features
+
+- **Native layout** — chats on the left, conversation on the right, no extra chrome
+- **Cleaner dark theme** — deep charcoal surfaces, purple accent, dark-purple outgoing bubbles
+- **Resizable chat list** — drag the divider to make it smaller or bigger; the width is remembered, double-click resets it
+- **Esc closes the chat** — like the official desktop app (search and panels close first)
+- **Tray + unread badge** — closing the window keeps ChatDesk in the tray, unread count in the title
+- **Persistent session** — scan the QR code once, stay logged in
+- **Typing & image paste that work** — including a workaround for broken ibus input on Linux
+- **Minimal splash screen** — flat, quiet, gone as soon as your chats load
+
+## Install
+
+Download the `.deb` from the [latest release](https://github.com/mistr-kebab/ChatDesk/releases/latest), then:
+
+```sh
+sudo apt install ./chatdesk_*_amd64.deb
+```
+
+Debian / Ubuntu, 64-bit. On GNOME/Zorin, tray icons need the
+AppIndicators extension enabled.
+
+## Build from source
 
 ```sh
 npm install
-npm start          # dev
-npm run dist:deb   # .deb in dist/
+npm start          # run in dev
+npm run dist:deb   # build a .deb into dist/
 ```
 
-Install: `sudo apt install ./dist/chatdesk_0.1.3_amd64.deb`
+Requires Node.js. Built with Electron.
 
-## Shortcuts / UI
+## Project structure
 
-- **Esc** closes the open chat (also closes search/panels first),
-  like WhatsApp desktop.
-- **Drag the divider** between chat list and conversation to resize
-  the chat list; width persists across restarts. Double-click the
-  divider to reset.
+```
+assets/        icon and app assets
+build/icons/   generated icon set (16–512px)
+data/          desktop entry + AppStream metainfo (Flathub prep)
+docs/          structure notes
+src/main/      Electron main process, theme, divider, tray
+src/renderer/  loading screen
+```
 
-## Notes
+See [docs/STRUCTURE.md](docs/STRUCTURE.md) for details.
 
-- WhatsApp session persists in the app profile; scan the QR once.
-- Closing the window keeps ChatDesk in the tray.
-- Unofficial client: it wraps WhatsApp Web, it is not affiliated with WhatsApp/Meta.
+## AI disclosure
 
-## Structure
+ChatDesk was built with substantial AI assistance: most of the code,
+theme, packaging and documentation were written by an AI assistant
+(Milo, powered by Muse Spark from Meta) working under the direction,
+design decisions and hands-on testing of the maintainer. Bugs found in
+real use were reported by the maintainer and fixed iteratively.
+This disclosure is made openly, including for app-store submissions
+that require it.
 
-See [docs/STRUCTURE.md](docs/STRUCTURE.md). Main process in `src/main/`
-(WhatsApp in a native WebContentsView), loading screen in
-`src/renderer/`, icon/assets in `assets/`.
+## Disclaimer
+
+ChatDesk is an unofficial client. It wraps WhatsApp Web and is not
+affiliated with, endorsed by, or sponsored by WhatsApp or Meta.
+WhatsApp is a trademark of its respective owner.
+
+## License
+
+[MIT](LICENSE) © Kebab

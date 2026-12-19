@@ -318,7 +318,7 @@ function createWindow() {
     center: true,
     backgroundColor: '#111114',
     title: 'ChatDesk',
-    icon: path.join(__dirname, '..', '..', 'assets', 'icon.png'),
+    icon: loadAppIcon(),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -337,7 +337,7 @@ function createWindow() {
     backgroundColor: '#0a0a0d',
     autoHideMenuBar: true,
     title: 'ChatDesk',
-    icon: path.join(__dirname, '..', '..', 'assets', 'icon.png'),
+    icon: loadAppIcon(),
     webPreferences: {
       partition: 'persist:chatdesk',
       contextIsolation: true,
@@ -431,9 +431,25 @@ function createWindow() {
   wa.loadURL('https://web.whatsapp.com/', { userAgent: CHROME_UA });
 }
 
+
+// App icon (v0.1.7): nativeImage.createFromPath() cannot reliably read
+// inside app.asar, which left the tray icon empty/invisible. The icon
+// is asarUnpack-ed (real file under resources/app.asar.unpacked) and
+// also loaded via fs+buffer, which Electron's asar support handles.
+function appIconPath() {
+  const p = path.join(__dirname, '..', '..', 'assets', 'icon.png');
+  return p.replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`);
+}
+function loadAppIcon(size) {
+  let img = nativeImage.createEmpty();
+  try { img = nativeImage.createFromBuffer(fs.readFileSync(appIconPath())); } catch {}
+  if (img.isEmpty()) { try { img = nativeImage.createFromPath(appIconPath()); } catch {} }
+  if (img.isEmpty()) console.error('[ChatDesk] app icon failed to load:', appIconPath());
+  return size ? img.resize({ width: size, height: size }) : img;
+}
+
 function createTray() {
-  const iconPath = path.join(__dirname, '..', '..', 'assets', 'icon.png');
-  const img = nativeImage.createFromPath(iconPath).resize({ width: 22, height: 22 });
+  const img = loadAppIcon(22);
   tray = new Tray(img);
   tray.setToolTip('ChatDesk');
   tray.setContextMenu(Menu.buildFromTemplate([

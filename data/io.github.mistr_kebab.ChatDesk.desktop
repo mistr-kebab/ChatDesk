@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ChatDesk
+Comment=Chat on your desktop with a cleaner look
+Exec=chatdesk %U
+Icon=io.github.mistr_kebab.ChatDesk
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupWMClass=chatdesk

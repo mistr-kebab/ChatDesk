@@ -27,14 +27,23 @@
     "linux": {
       "category": "Network",
       "description": "ChatDesk wraps WhatsApp Web in a clean desktop app that looks and behaves like WhatsApp.",
-      "icon": "assets/icon.png",
+      "icon": "build/icons",
       "synopsis": "WhatsApp Web desktop client",
       "target": [
         "deb",
         "AppImage"
-      ]
+      ],
+      "desktop": {
+        "entry": {
+          "Icon": "chatdesk",
+          "StartupWMClass": "chatdesk"
+        }
+      }
     },
-    "productName": "ChatDesk"
+    "productName": "ChatDesk",
+    "asarUnpack": [
+      "assets/icon.png"
+    ]
   },
   "description": "WhatsApp Web desktop client",
   "devDependencies": {
@@ -47,7 +56,7 @@
   "productName": "ChatDesk",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mistr-kebab/whatsapp-client.git"
+    "url": "https://github.com/mistr-kebab/ChatDesk.git"
   },
   "scripts": {
     "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/renderer/renderer.js",
@@ -55,7 +64,7 @@
     "dist:linux": "electron-builder --linux deb AppImage",
     "start": "electron ."
   },
-  "version": "0.1.6",
-  "homepage": "https://github.com/mistr-kebab/whatsapp-client",
+  "version": "0.1.7",
+  "homepage": "https://github.com/mistr-kebab/ChatDesk",
   "desktopName": "chatdesk.desktop"
 }
