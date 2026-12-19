@@ -1,7 +1,8 @@
 # ChatDesk
 
-WhatsApp Web in a clean desktop app, with a Milo AI side panel.
-Dark OLED theme, purple accent. Linux first (.deb / AppImage).
+WhatsApp Web as a desktop app that looks and behaves like WhatsApp:
+chat list on the left, open chat on the right, no extra chrome.
+Linux first (.deb / AppImage).
 
 ## Run / build
 
@@ -12,6 +13,13 @@ npm run dist:deb   # .deb in dist/
 ```
 
 Install: `sudo apt install ./dist/chatdesk_0.1.0_amd64.deb`
+
+## Shortcuts
+
+- **Esc** closes the open chat (also closes search/panels first),
+  like WhatsApp desktop.
+- **Ctrl+M** toggles the optional Milo panel. It is hidden by
+  default and nothing of it shows in the normal WhatsApp view.
 
 ## Milo panel
 
@@ -25,7 +33,7 @@ No endpoint is preset and nothing is sent anywhere until you set one.
 ## Notes
 
 - WhatsApp session persists in the app profile; scan the QR once.
-- Ctrl+M toggles the Milo panel. Closing the window keeps ChatDesk in the tray.
+- Closing the window keeps ChatDesk in the tray.
 - Unofficial client: it wraps WhatsApp Web, it is not affiliated with WhatsApp/Meta.
 
 ## Structure

@@ -1,7 +1,6 @@
 const wa = document.getElementById('wa');
 const loading = document.getElementById('wa-loading');
 const panel = document.getElementById('panel');
-const btnShow = document.getElementById('btn-show');
 const chat = document.getElementById('chat');
 const input = document.getElementById('input');
 
@@ -13,15 +12,18 @@ wa.addEventListener('page-title-updated', (e) => {
 // External links inside WhatsApp open in the system browser via main handler.
 wa.addEventListener('new-window', (e) => { e.preventDefault(); window.open(e.url); });
 
+// Milo panel is hidden by default; Ctrl+M is the only way in/out.
+// Main process forwards Ctrl+M even while WhatsApp has focus.
 function togglePanel(show) {
   const willShow = show !== undefined ? show : panel.classList.contains('hidden');
   panel.classList.toggle('hidden', !willShow);
-  btnShow.hidden = willShow;
+  if (willShow) input.focus();
 }
 document.getElementById('btn-hide').onclick = () => togglePanel(false);
-btnShow.onclick = () => togglePanel(true);
+window.chatdesk.onTogglePanel(() => togglePanel());
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'm') { e.preventDefault(); togglePanel(); }
+  if (e.key === 'Escape' && !panel.classList.contains('hidden')) togglePanel(false);
 });
 
 // --- Milo panel ---

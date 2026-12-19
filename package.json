@@ -26,9 +26,9 @@
     ],
     "linux": {
       "category": "Network",
-      "description": "ChatDesk wraps WhatsApp Web in a clean desktop app with a configurable AI assistant side panel.",
+      "description": "ChatDesk wraps WhatsApp Web in a clean desktop app that looks and behaves like WhatsApp.",
       "icon": "assets/icon.png",
-      "synopsis": "WhatsApp Web with an AI side panel",
+      "synopsis": "WhatsApp Web desktop client",
       "target": [
         "deb",
         "AppImage"
@@ -36,7 +36,7 @@
     },
     "productName": "ChatDesk"
   },
-  "description": "WhatsApp Web desktop client with an AI side panel",
+  "description": "WhatsApp Web desktop client",
   "devDependencies": {
     "electron": "^45.8.0",
     "electron-builder": "^26.0.0"

@@ -8,13 +8,16 @@
 </head>
 <body>
   <div id="app">
+    <!-- WhatsApp Web fills the window: chat list left, open chat
+         right, exactly like WhatsApp itself. No app chrome. -->
     <div id="wa-wrap">
       <webview id="wa" src="https://web.whatsapp.com/" partition="persist:chatdesk" allowpopups></webview>
       <div id="wa-loading">Loading WhatsApp…</div>
     </div>
-    <aside id="panel">
+    <!-- Milo panel: hidden by default, Ctrl+M toggles it. -->
+    <aside id="panel" class="hidden">
       <header>
-        <div class="brand"><span class="dot"></span> Milo</div>
+        <div class="brand">Milo</div>
         <div class="head-btns">
           <button id="btn-settings" title="Settings">Settings</button>
           <button id="btn-hide" title="Hide panel (Ctrl+M)">Hide</button>
@@ -39,11 +42,10 @@
       </section>
       <div id="chat"></div>
       <footer>
-        <textarea id="input" rows="2" placeholder="Ask Milo… (Enter to send)"></textarea>
-        <button id="btn-send" class="primary">Send</button>
+        <textarea id="input" rows="1" placeholder="Ask Milo…"></textarea>
+        <button id="btn-send" class="primary" title="Send">Send</button>
       </footer>
     </aside>
-    <button id="btn-show" hidden title="Show Milo panel (Ctrl+M)">Milo</button>
   </div>
   <script src="renderer.js"></script>
 </body>

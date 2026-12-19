@@ -4,6 +4,9 @@ const path = require('path');
 let win;
 let tray;
 let quitting = false;
+// Set while we re-send a trusted Escape into WhatsApp, so the
+// before-input-event handler lets that one through to the page.
+let resendingEscape = false;
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) app.quit();
@@ -12,13 +15,60 @@ app.on('second-instance', () => {
   if (win) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
 });
 
+// WhatsApp Web natively closes the open chat on Escape, but only when
+// focus is not trapped in the message box / search field. Intercept
+// Escape in the guest, blur whatever is focused, then re-send a real
+// (trusted) Escape so WhatsApp's own handler closes the chat, panel
+// or search exactly like the desktop app.
+async function closeChatWithEscape(contents) {
+  try {
+    await contents.executeJavaScript(
+      'if (document.activeElement && document.activeElement.blur) document.activeElement.blur();',
+    );
+  } catch { /* page may still be loading; send Escape anyway */ }
+  resendingEscape = true;
+  contents.sendInputEvent({ type: 'keyDown', keyCode: 'Escape' });
+  contents.sendInputEvent({ type: 'keyUp', keyCode: 'Escape' });
+  resendingEscape = false;
+}
+
+function handleShortcuts(contents) {
+  contents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown') return;
+    const key = (input.key || '').toLowerCase();
+    // Ctrl+M toggles the (hidden by default) Milo panel, also while
+    // focus is inside WhatsApp.
+    if ((input.control || input.meta) && !input.alt && key === 'm') {
+      event.preventDefault();
+      if (win && !win.isDestroyed()) win.webContents.send('toggle-panel');
+      return;
+    }
+    if (key === 'escape' && !resendingEscape && contents !== (win && win.webContents)) {
+      event.preventDefault();
+      closeChatWithEscape(contents);
+    }
+  });
+}
+
+app.on('web-contents-created', (_event, contents) => {
+  handleShortcuts(contents);
+  if (contents.getType() === 'webview') {
+    contents.setWindowOpenHandler(({ url }) => {
+      shell.openExternal(url);
+      return { action: 'deny' };
+    });
+  }
+});
+
 function createWindow() {
   win = new BrowserWindow({
     width: 1280,
     height: 820,
     minWidth: 860,
     minHeight: 560,
-    backgroundColor: '#000000',
+    // WhatsApp Web dark background, so there is no visible chrome
+    // around the page while it loads.
+    backgroundColor: '#111b21',
     autoHideMenuBar: true,
     title: 'ChatDesk',
     icon: path.join(__dirname, '..', '..', 'assets', 'icon.png'),
