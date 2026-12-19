@@ -17,6 +17,8 @@ a resizable chat list, and the desktop behaviour WhatsApp Web is missing.
 
 ![ChatDesk screenshot](screenshots/main.png)
 
+![ChatDesk connect screen](screenshots/connect.png)
+
 <div align="center">
 
 ![ChatDesk settings](screenshots/settings.png)
