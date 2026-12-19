@@ -7,17 +7,15 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- WhatsApp Web fills the window: chat list left, open chat
-       right, exactly like WhatsApp itself. No app chrome. -->
-  <div id="wa-wrap">
-    <webview id="wa" src="https://web.whatsapp.com/" partition="persist:chatdesk" allowpopups></webview>
-    <div id="wa-loading" role="status" aria-label="Loading ChatDesk">
-      <div class="loader-card">
-        <img class="loader-logo" src="../../assets/icon.png" alt="">
-        <div class="loader-name">ChatDesk</div>
-        <div class="loader-bar"><div id="loader-fill"></div></div>
-        <div id="loader-status">Connecting…</div>
-      </div>
+  <!-- Loading screen only. WhatsApp itself lives in a native
+       WebContentsView under this view (see src/main/main.js);
+       there is no <webview> shell anymore. -->
+  <div id="wa-loading" role="status" aria-label="Loading ChatDesk">
+    <div class="loader-card">
+      <img class="loader-logo" src="../../assets/icon.png" alt="">
+      <div class="loader-name">ChatDesk</div>
+      <div class="loader-bar"><div id="loader-fill"></div></div>
+      <div id="loader-status">Connecting…</div>
     </div>
   </div>
   <script src="renderer.js"></script>

@@ -12,12 +12,15 @@ npm start          # dev
 npm run dist:deb   # .deb in dist/
 ```
 
-Install: `sudo apt install ./dist/chatdesk_0.1.0_amd64.deb`
+Install: `sudo apt install ./dist/chatdesk_0.1.2_amd64.deb`
 
-## Shortcuts
+## Shortcuts / UI
 
 - **Esc** closes the open chat (also closes search/panels first),
   like WhatsApp desktop.
+- **Drag the divider** between chat list and conversation to resize
+  the chat list; width persists across restarts. Double-click the
+  divider to reset.
 
 ## Notes
 
@@ -27,5 +30,6 @@ Install: `sudo apt install ./dist/chatdesk_0.1.0_amd64.deb`
 
 ## Structure
 
-See [docs/STRUCTURE.md](docs/STRUCTURE.md). Main process in `src/main/`,
-UI in `src/renderer/` (WhatsApp webview only), icon/assets in `assets/`.
+See [docs/STRUCTURE.md](docs/STRUCTURE.md). Main process in `src/main/`
+(WhatsApp in a native WebContentsView), loading screen in
+`src/renderer/`, icon/assets in `assets/`.
