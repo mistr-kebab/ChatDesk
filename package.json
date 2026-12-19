@@ -55,6 +55,7 @@
     "dist:linux": "electron-builder --linux deb AppImage",
     "start": "electron ."
   },
-  "version": "0.1.2",
-  "homepage": "https://github.com/mistr-kebab/whatsapp-client"
+  "version": "0.1.6",
+  "homepage": "https://github.com/mistr-kebab/whatsapp-client",
+  "desktopName": "chatdesk.desktop"
 }

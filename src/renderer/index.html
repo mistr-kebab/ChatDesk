@@ -2,21 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
 <title>ChatDesk</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Loading screen only. WhatsApp itself lives in a native
-       WebContentsView under this view (see src/main/main.js);
-       there is no <webview> shell anymore. -->
   <div id="wa-loading" role="status" aria-label="Loading ChatDesk">
-    <div class="loader-card">
-      <img class="loader-logo" src="../../assets/icon.png" alt="">
-      <div class="loader-name">ChatDesk</div>
-      <div class="loader-bar"><div id="loader-fill"></div></div>
-      <div id="loader-status">Connecting…</div>
-    </div>
+    <img class="loader-logo" src="../../assets/icon.png" alt="">
+    <div class="loader-name">ChatDesk</div>
+    <div class="spinner" aria-hidden="true"></div>
+    <div id="loader-status">Connecting…</div>
   </div>
   <script src="renderer.js"></script>
 </body>

@@ -12,7 +12,7 @@ npm start          # dev
 npm run dist:deb   # .deb in dist/
 ```
 
-Install: `sudo apt install ./dist/chatdesk_0.1.2_amd64.deb`
+Install: `sudo apt install ./dist/chatdesk_0.1.3_amd64.deb`
 
 ## Shortcuts / UI
 
