@@ -1,5 +1,6 @@
 const { app, BrowserWindow, shell, Menu, Tray, nativeImage, ipcMain, session } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
 
 // WhatsApp Web rejects Electron user agents ("works with Chrome 100+").
@@ -52,6 +53,17 @@ function handleShortcuts(contents) {
 app.on('web-contents-created', (_event, contents) => {
   handleShortcuts(contents);
   if (contents.getType() === 'webview') {
+    // ChatDesk palette over native WhatsApp Web (layout untouched).
+    // insertCSS is per-document, so re-apply on every navigation.
+    const applyTheme = () => {
+      try {
+        const css = fs.readFileSync(path.join(__dirname, 'whatsapp-theme.css'), 'utf8');
+        contents.insertCSS(css).catch(() => {});
+      } catch { /* theme is cosmetic; never block WhatsApp */ }
+    };
+    contents.on('dom-ready', applyTheme);
+    contents.on('did-navigate', applyTheme);
+    contents.on('did-finish-load', applyTheme);
     contents.setWindowOpenHandler(({ url }) => {
       shell.openExternal(url);
       return { action: 'deny' };
@@ -65,9 +77,9 @@ function createWindow() {
     height: 820,
     minWidth: 860,
     minHeight: 560,
-    // WhatsApp Web dark background, so there is no visible chrome
+    // ChatDesk charcoal background, so there is no visible chrome
     // around the page while it loads.
-    backgroundColor: '#111b21',
+    backgroundColor: '#0a0a0d',
     autoHideMenuBar: true,
     title: 'ChatDesk',
     icon: path.join(__dirname, '..', '..', 'assets', 'icon.png'),
