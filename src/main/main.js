@@ -12,6 +12,9 @@ const { DIVIDER_SCRIPT } = require('./injected/divider');
 const { ACCOUNT_SCRIPT } = require('./injected/settings');
 const { titlebarScript } = require('./injected/titlebar');
 const { connectScript } = require('./injected/connect');
+const {
+  BROWSER_CONTROL_SCRIPT, FRAME_EXPAND_SCRIPT,
+} = require('./injected/browser-control');
 
 healSessionEnv();
 
@@ -753,6 +756,7 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
     refreshAccountBars(account.id);
     injectOnce('__chatdeskTitlebarInjected', titlebarScript(account, locale()));
     injectOnce('__chatdeskConnectInjected', connectScript(locale()));
+    injectOnce('__chatdeskBrowserControlInjected', BROWSER_CONTROL_SCRIPT);
   };
   wa.on('did-start-navigation', (_e, _url, isInPlace, isMainFrame) => {
     if (!isMainFrame || isInPlace) return;
@@ -760,6 +764,7 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
     wa.__chatdeskSettingsInjected = false;
     wa.__chatdeskTitlebarInjected = false;
     wa.__chatdeskConnectInjected = false;
+    wa.__chatdeskBrowserControlInjected = false;
     wa.__chatdeskThemeFile = null;
     wa.__chatdeskThemeKey = null;
   });
@@ -875,6 +880,29 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
     );
     Menu.buildFromTemplate(items).popup({ window: win });
   });
+
+  // Browser-control takeover view lives in a subframe; expand its
+  // viewport to fill the pane (script self-guards on takeover text).
+  const seenFrames = new Set();
+  const frameTimer = setInterval(() => {
+    if (wa.isDestroyed()) { clearInterval(frameTimer); return; }
+    let frames = [];
+    try { frames = wa.mainFrame.framesInSubtree; } catch { return; }
+    for (const frame of frames) {
+      if (frame === wa.mainFrame) continue;
+      const url = frame.url || '';
+      if (!url || url.startsWith('about:') || url.startsWith('data:')) continue;
+      if (!seenFrames.has(url)) {
+        seenFrames.add(url);
+        try {
+          const u = new URL(url);
+          logLine('subframe: ' + u.origin + u.pathname);
+        } catch { /* ignore */ }
+      }
+      frame.executeJavaScript(FRAME_EXPAND_SCRIPT).catch(() => {});
+    }
+  }, 1500);
+  win.on('closed', () => clearInterval(frameTimer));
 
   wa.loadURL('https://web.whatsapp.com/', { userAgent: CHROME_UA });
   return win;
