@@ -18,7 +18,7 @@ jobs:
       - run: npm run check
       - name: Build .deb + AppImage (x64)
         run: npx electron-builder --linux deb AppImage --x64 --publish never
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: chatdesk-linux-x64
           path: |
