@@ -96,6 +96,23 @@ function focusWhatsApp() {
   const w = activeWindow();
   if (w && !w.webContents.isDestroyed()) w.webContents.focus();
 }
+function bringToFront(w, keepOnTop = false) {
+  if (!w || w.isDestroyed()) return;
+  try { app.focus({ steal: true }); } catch { /* older Electron */ }
+  if (w.isMinimized()) w.restore();
+  w.show();
+  w.moveTop();
+  // GNOME focus-stealing prevention leaves a window shown without a
+  // user gesture in the background; a brief always-on-top toggle
+  // forces it to the foreground, then normal stacking resumes.
+  w.setAlwaysOnTop(true);
+  w.focus();
+  if (!keepOnTop) setTimeout(() => { if (!w.isDestroyed()) w.setAlwaysOnTop(false); }, 350);
+}
+function showSplash() {
+  if (!splash || splash.isDestroyed()) createSplash();
+  else bringToFront(splash, true);
+}
 function showWindow() {
   let w = activeWindow();
   if (!w) { // active account may have hibernated
@@ -105,10 +122,13 @@ function showWindow() {
     return;
   }
   lastActiveAt.set(activeId, Date.now());
-  if (!w.__chatdeskReady) { w.__chatdeskPendingShow = true; return; }
-  if (w.isMinimized()) w.restore();
-  w.show();
-  w.focus();
+  if (!w.__chatdeskReady) {
+    w.__chatdeskPendingShow = true;
+    if (!loaderDone) showSplash();
+    return;
+  }
+  if (w.__chatdeskWantMaximized && !w.isMaximized()) w.maximize();
+  bringToFront(w);
   focusWhatsApp();
 }
 function revealAccountWindow(id) {
@@ -119,9 +139,8 @@ function revealAccountWindow(id) {
   for (const [wid, w] of windows) {
     if (wid !== id && !w.isDestroyed() && w.isVisible()) w.hide();
   }
-  if (target.isMinimized()) target.restore();
-  target.show();
-  target.focus();
+  if (target.__chatdeskWantMaximized && !target.isMaximized()) target.maximize();
+  bringToFront(target);
   target.webContents.focus();
 }
 app.on('second-instance', showWindow);
@@ -178,7 +197,7 @@ function finishLoading() {
   loaderDone = true;
   if (splash && !splash.isDestroyed()) splash.close();
   splash = null;
-  if (!settings.startMinimized) showWindow();
+  showWindow(); // manual launch / reload: always foreground
 }
 
 // ---------- Persistence (atomic, with backup) ----------
@@ -604,7 +623,7 @@ function reloadAccount(id) {
   win.webContents.reload();
   setTimeout(() => {
     if (win.__chatdeskSplash) { win.__chatdeskSplash = false; finishLoading(); }
-  }, 30000);
+  }, 90000);
 }
 function handleWindowBridge(win, message) {
   const m = /^__chatdesk_window__:(minimize|maximize|close)$/.exec(message || '');
@@ -685,7 +704,7 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
       spellcheck: true,
     },
   });
-  if (ws.maximized) win.maximize();
+  win.__chatdeskWantMaximized = !!ws.maximized; // applied on reveal, not while hidden
   windows.set(account.id, win);
   lastActiveAt.set(account.id, Date.now());
   win.__chatdeskSplash = splashScreen;
@@ -793,15 +812,30 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
     poll = setInterval(async () => {
       let ready = false;
       try {
-        ready = await wa.executeJavaScript(
-          '!!(document.querySelector(\'[aria-label="Chat list"]\')'
-          + ' || document.querySelector(\'[data-testid="chat-list"]\')'
-          + ' || (document.querySelector(\'#chatdesk-connect.cd-open\')'
-          + ' && document.querySelector(\'#cd-qr-img\')'
-          + ' && document.querySelector(\'#cd-qr-img\').style.display === \'block\'))',
-        );
+        ready = await wa.executeJavaScript(`(() => {
+          const visible = (el) => {
+            if (!el) return false;
+            const r = el.getBoundingClientRect();
+            const cs = getComputedStyle(el);
+            return r.width > 0 && r.height > 0
+              && cs.display !== 'none' && cs.visibility !== 'hidden'
+              && Number(cs.opacity) !== 0;
+          };
+          // WhatsApp keeps chat-list nodes in the DOM behind its
+          // native startup screen; presence alone revealed the main
+          // window (gear + native logo) while chats still loaded.
+          const startup = document.querySelector(
+            '#wa_web_initial_startup,#initial_startup,#startup');
+          if (visible(startup)) return false;
+          const chatList = document.querySelector(
+            '[aria-label="Chat list"],[data-testid="chat-list"]');
+          if (visible(chatList)) return true;
+          const qr = document.querySelector('#cd-qr-img');
+          return !!document.querySelector('#chatdesk-connect.cd-open')
+            && visible(qr) && qr.style.display === 'block';
+        })()`);
       } catch { /* not ready */ }
-      if (!ready && Date.now() - started <= 30000) return;
+      if (!ready && Date.now() - started <= 90000) return;
       clearInterval(poll);
       win.__chatdeskReady = true;
       retryDelay = 2500;
@@ -909,15 +943,31 @@ function createAccountWindow(account, { splashScreen = false } = {}) {
 }
 
 function createSplash() {
-  if (splash && !splash.isDestroyed()) { splash.show(); splash.focus(); return; }
+  if (splash && !splash.isDestroyed()) { bringToFront(splash, true); return; }
+  const acct = accounts.find((a) => a.id === activeId) || accounts[0];
+  const ws = (acct && validWindowState(acct.windowState))
+    || { width: 1280, height: 820 };
   splash = new BrowserWindow({
-    width: 340, height: 260, frame: false, resizable: false, center: true,
+    width: ws.width, height: ws.height, x: ws.x, y: ws.y,
+    minWidth: 860, minHeight: 560,
+    frame: false, resizable: false, center: ws.x === undefined,
+    show: false, alwaysOnTop: true,
     backgroundColor: '#111114', title: 'ChatDesk', icon: loadAppIcon(),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true, nodeIntegration: false, sandbox: true,
     },
   });
+  if (ws.maximized) splash.maximize();
+  let shown = false;
+  const show = () => {
+    if (shown || !splash || splash.isDestroyed()) return;
+    shown = true;
+    bringToFront(splash, true);
+    logLine('splash shown');
+  };
+  splash.once('ready-to-show', show);
+  setTimeout(show, 700); // never leave a blank/invisible startup
   splash.webContents.on('did-finish-load', () => setProgress(splashValue, splashText));
   splash.loadFile(path.join(__dirname, '..', 'renderer', 'index.html'));
 }
@@ -1011,11 +1061,14 @@ function hibernateSweep() {
 app.whenReady().then(() => {
   session.defaultSession.setUserAgent(CHROME_UA);
   loadAccounts();
-  if (process.argv.includes('--hidden')) settings.startMinimized = true;
+  // startMinimized is an autostart preference: only the autostart
+  // entry passes --hidden. Manual launch always shows splash+window.
+  const startHidden = process.argv.includes('--hidden');
+  if (startHidden) settings.startMinimized = true;
   logLine(`ChatDesk ${app.getVersion()} started (${accounts.length} account(s))`);
-  if (!settings.startMinimized) createSplash();
+  if (!startHidden) createSplash();
   const active = accounts.find((a) => a.id === activeId) || accounts[0];
-  createAccountWindow(active, { splashScreen: !settings.startMinimized });
+  createAccountWindow(active, { splashScreen: !startHidden });
   rebuildMenus();
   try { createTray(); } catch { /* tray optional */ }
   applyGlobalShortcut();

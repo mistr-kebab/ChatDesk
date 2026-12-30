@@ -152,3 +152,36 @@
   --badge-pending: #8b5cf6 !important;
   --green-rgb: 139, 92, 246 !important;
 }
+
+/* WhatsApp native startup screen: match our background so no offset
+   rectangle sits behind the logo; glow centred on the logo. */
+:root, .dark, body {
+  --splashscreen-startup-background: #efeae2 !important;
+  --splashscreen-startup-background-rgb: 239, 234, 226 !important;
+  --splashscreen-progress-primary: var(--chatdesk-accent, #8b5cf6) !important;
+  --splashscreen-progress-background: #ddd6cc !important;
+}
+#wa_web_initial_startup, #initial_startup, #startup {
+  background: #efeae2 !important;
+}
+#wa_web_initial_startup > *, #initial_startup > *, #startup > * {
+  background: transparent !important;
+}
+#wa_web_initial_startup svg, #initial_startup svg, #startup svg {
+  display: block !important;
+  margin: 0 auto !important;
+  filter: drop-shadow(0 0 14px var(--chatdesk-accent, #8b5cf6)) !important;
+}
+#wa_web_initial_startup progress, #initial_startup progress, #startup progress {
+  accent-color: var(--chatdesk-accent, #8b5cf6) !important;
+}
+#wa_web_initial_startup progress::-webkit-progress-value,
+#initial_startup progress::-webkit-progress-value,
+#startup progress::-webkit-progress-value {
+  background: var(--chatdesk-accent, #8b5cf6) !important;
+}
+#wa_web_initial_startup progress::-webkit-progress-bar,
+#initial_startup progress::-webkit-progress-bar,
+#startup progress::-webkit-progress-bar {
+  background: #ddd6cc !important;
+}

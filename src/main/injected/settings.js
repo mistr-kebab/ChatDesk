@@ -276,7 +276,7 @@ const ACCOUNT_SCRIPT = `
     width: '40px', height: '40px', borderRadius: '10px', border: '0',
     background: 'transparent', color: '#a7a7b3', cursor: 'pointer',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    padding: '0', outline: 'none',
+    padding: '0', outline: 'none', visibility: 'hidden', pointerEvents: 'none',
     transition: 'bottom .25s ease, background .12s, color .12s',
   });
   gear.addEventListener('mouseenter', () => {
@@ -318,6 +318,33 @@ const ACCOUNT_SCRIPT = `
   document.addEventListener('keydown', (e) => {
     if (open && e.key === 'Escape') { setOpen(false); gear.focus(); }
   }, true);
+
+  // Gear only once WhatsApp is actually usable: visible chat list
+  // or our connect screen. During WhatsApp's native startup screen
+  // (logo + progress) it stays hidden and unclickable.
+  function gearReady() {
+    const visible = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && cs.display !== 'none'
+        && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0;
+    };
+    const startup = document.querySelector(
+      '#wa_web_initial_startup,#initial_startup,#startup');
+    if (visible(startup)) return false;
+    return visible(document.querySelector(
+      '[aria-label="Chat list"],[data-testid="chat-list"]'))
+      || !!document.querySelector('#chatdesk-connect.cd-open');
+  }
+  function updateGearVisibility() {
+    const ready = gearReady();
+    gear.style.visibility = ready ? 'visible' : 'hidden';
+    gear.style.pointerEvents = ready ? 'auto' : 'none';
+    if (!ready && open) setOpen(false);
+  }
+  updateGearVisibility();
+  setInterval(updateGearVisibility, 500);
 
   function heading(text) {
     const h = document.createElement('div');

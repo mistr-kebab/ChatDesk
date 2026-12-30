@@ -212,8 +212,15 @@ function connectScript(locale = 'en') {
   let lastQr = '';
   let phoneTimer = null;
 
-  const loggedIn = () => !!document.querySelector(
-    '[aria-label="Chat list"],[data-testid="chat-list"]');
+  const loggedIn = () => {
+    const el = document.querySelector(
+      '[aria-label="Chat list"],[data-testid="chat-list"]');
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.display !== 'none'
+      && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0;
+  };
   const qrCanvas = () => document.querySelector(
     'canvas[aria-label*="Scan"],[data-ref] canvas,canvas');
   const onLanding = () => {
